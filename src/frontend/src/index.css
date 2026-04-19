@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* NTTC Navy/Gold palette */
+    --navy: 0.18 0.08 258;
+    --navy-dark: 0.13 0.07 258;
+    --navy-light: 0.24 0.07 258;
+    --gold: 0.71 0.145 75;
+    --gold-dark: 0.62 0.13 75;
+    --gold-light: 0.82 0.12 80;
+    --nav-bg: 0.13 0.07 258;
+    --nav-bg-alt: 0.18 0.08 258;
+
+    /* Semantic tokens */
+    --background: 0.972 0.004 240;
+    --foreground: 0.2 0.04 258;
+    --card: 1 0 0;
+    --card-foreground: 0.2 0.04 258;
+    --popover: 1 0 0;
+    --popover-foreground: 0.2 0.04 258;
+    --primary: 0.18 0.08 258;
+    --primary-foreground: 1 0 0;
+    --secondary: 0.94 0.006 240;
+    --secondary-foreground: 0.2 0.04 258;
+    --muted: 0.94 0.006 240;
+    --muted-foreground: 0.52 0.018 253;
+    --accent: 0.71 0.145 75;
+    --accent-foreground: 0.13 0.07 258;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 1 0 0;
+    --border: 0.88 0.008 240;
+    --input: 0.88 0.008 240;
+    --ring: 0.71 0.145 75;
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 1 0 0;
+    --sidebar-foreground: 0.2 0.04 258;
+    --sidebar-primary: 0.18 0.08 258;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.94 0.006 240;
+    --sidebar-accent-foreground: 0.2 0.04 258;
+    --sidebar-border: 0.88 0.008 240;
+    --sidebar-ring: 0.71 0.145 75;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@keyframes ticker {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-animate {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: ticker 35s linear infinite;
+  will-change: transform;
+}
+
+.ticker-animate:hover {
+  animation-play-state: paused;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}

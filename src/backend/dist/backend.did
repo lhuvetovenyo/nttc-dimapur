@@ -1,0 +1,115 @@
+type Staff = 
+ record {
+   bio: text;
+   department: text;
+   name: text;
+   order: nat;
+   photoUrl: text;
+   role: text;
+ };
+type Program = 
+ record {
+   description: text;
+   iconName: text;
+   order: nat;
+   title: text;
+ };
+type News = 
+ record {
+   content: text;
+   id: text;
+   imageUrl: text;
+   published: bool;
+   summary: text;
+   timestamp: int;
+   title: text;
+ };
+type LandingPageContent = 
+ record {
+   about: AboutContent;
+   contactInfo: ContactInfo;
+   hero: HeroContent;
+ };
+type HeroContent = 
+ record {
+   backgroundImageUrl: text;
+   ctaButtonText: text;
+   headline: text;
+   tagline: text;
+ };
+type GalleryImage = 
+ record {
+   caption: text;
+   imageUrl: text;
+   order: nat;
+ };
+type Event = 
+ record {
+   description: text;
+   id: text;
+   location: text;
+   published: bool;
+   timestamp: int;
+   title: text;
+ };
+type ContactSubmission = 
+ record {
+   email: text;
+   id: text;
+   message: text;
+   name: text;
+   read: bool;
+   timestamp: int;
+ };
+type ContactInfo = 
+ record {
+   address: text;
+   email: text;
+   mapEmbedUrl: text;
+   phone: text;
+ };
+type ComponentId = text;
+type AboutContent = 
+ record {
+   history: text;
+   mission: text;
+   vision: text;
+ };
+service : {
+  createEvent: (event: Event) -> (ComponentId);
+  createGalleryImage: (image: GalleryImage) -> (ComponentId);
+  createNews: (news: News) -> (ComponentId);
+  createProgram: (program: Program) -> (ComponentId);
+  createStaff: (staff: Staff) -> (ComponentId);
+  deleteContactSubmission: (id: ComponentId) -> ();
+  deleteEvent: (id: ComponentId) -> ();
+  deleteGalleryImage: (id: ComponentId) -> ();
+  deleteNews: (id: ComponentId) -> ();
+  deleteProgram: (id: ComponentId) -> ();
+  deleteStaff: (id: ComponentId) -> ();
+  getAboutContent: () -> (AboutContent) query;
+  getAllContactSubmissions: () -> (vec ContactSubmission) query;
+  getAllEvents: () -> (vec Event) query;
+  getAllGalleryImages: () -> (vec GalleryImage) query;
+  getAllNews: () -> (vec News) query;
+  getAllPrograms: () -> (vec Program) query;
+  getAllStaff: () -> (vec Staff) query;
+  getContactInfo: () -> (ContactInfo) query;
+  getHeroContent: () -> (HeroContent) query;
+  getLandingPageContent: () -> (LandingPageContent) query;
+  getPublishedEvents: () -> (vec Event) query;
+  getPublishedNews: () -> (vec News) query;
+  getSiteTheme: () -> (text) query;
+  isCallerAdmin: () -> (bool);
+  markContactAsRead: (id: ComponentId) -> ();
+  submitContact: (name: text, email: text, message: text) -> (ComponentId);
+  updateAboutContent: (content: AboutContent) -> ();
+  updateContactInfo: (content: ContactInfo) -> ();
+  updateEvent: (id: ComponentId, event: Event) -> ();
+  updateGalleryImage: (id: ComponentId, image: GalleryImage) -> ();
+  updateHeroContent: (content: HeroContent) -> ();
+  updateNews: (id: ComponentId, news: News) -> ();
+  updateProgram: (id: ComponentId, program: Program) -> ();
+  updateSiteTheme: (theme: text) -> ();
+  updateStaff: (id: ComponentId, staff: Staff) -> ();
+}
